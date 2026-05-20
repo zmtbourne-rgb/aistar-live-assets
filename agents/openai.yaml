@@ -1,0 +1,3 @@
+display_name: AISTAR Live Assets
+short_description: Split livestream effect images into table-ready transparent assets.
+default_prompt: 拆分 AISTAR 直播间素材，按背景图、标题贴片、左右卡片、底部贴片导出。
