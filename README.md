@@ -1,20 +1,20 @@
-# AISTAR Live Assets
+# AISTAR 直播间素材拆分 Skill
 
-Codex skill for splitting AISTAR livestream room effect images into table-ready upload assets.
+这是一个用于 Codex 的 skill，可以把 AISTAR 直播间效果图拆分成符合表格要求的上传素材。
 
-It is designed for workflows where a spreadsheet defines required materials such as a clean `1080x1920` background, transparent title sticker, left/right product or activity cards, and bottom live-room stickers.
+适合这类场景：表格里规定了直播间素材类型和尺寸，例如 `1080x1920` 背景图、透明标题贴片、左右产品/活动卡片、底部直播间贴片等，需要根据效果图拆分并打包。
 
-## What It Produces
+## 可以产出什么
 
-- Clean background image: `1080x1920` PNG
-- Transparent top title sticker: width `1080`
-- Left product/info card sticker: cropped to card edge
-- Right activity/product card sticker: cropped to card edge
-- Bottom live-room sticker: width `1080`
-- Placement preview for checking layout
-- Asset manifest and optional zip package
+- 干净背景图：`1080x1920` PNG
+- 顶部标题透明贴片：宽度 `1080`
+- 左侧产品/信息卡片贴片：只保留卡片和卡片边框
+- 右侧活动/产品卡片贴片：只保留卡片和卡片边框
+- 底部直播间贴片：宽度 `1080`
+- 排版预览图：用于检查整体位置，不作为上传素材
+- 素材清单和可选 zip 压缩包
 
-## Structure
+## 目录结构
 
 ```text
 aistar-live-assets/
@@ -26,21 +26,21 @@ aistar-live-assets/
     └── split_live_assets.py
 ```
 
-## Install
+## 安装方式
 
-Place this folder under a Codex skills directory, for example:
+把整个文件夹放到 Codex 的 skills 目录下，例如：
 
 ```bash
 ~/.codex/skills/aistar-live-assets
 ```
 
-or inside a workspace:
+也可以放到某个项目的工作区内：
 
 ```bash
 .codex/skills/aistar-live-assets
 ```
 
-## Script Usage
+## 脚本用法
 
 ```bash
 python3 scripts/split_live_assets.py \
@@ -50,7 +50,7 @@ python3 scripts/split_live_assets.py \
   --zip
 ```
 
-Useful layout options:
+常用布局参数：
 
 ```bash
 --title-y 80
@@ -59,10 +59,11 @@ Useful layout options:
 --bottom-y 1278
 ```
 
-Coordinates are based on a normalized `1080x1920` effect image.
+坐标基于标准化后的 `1080x1920` 效果图。
 
-## Notes
+## 注意事项
 
-- If the effect image is flattened, pixels hidden behind text/cards cannot be recovered exactly.
-- Use a layered source or clean no-text background whenever available.
-- Stickers should stay transparent outside their content and should not include extra shadows, black backgrounds, or padding unless specifically requested.
+- 如果效果图是已经合成好的扁平 PNG，被文字、卡片、产品挡住的背景像素无法 100% 还原。
+- 如果有 PSD、分层源文件或无文字背景图，优先使用原始背景。
+- 贴片外部应保持透明，不要额外添加阴影、黑色背景、留白边距或装饰，除非用户明确要求。
+- 左右产品/活动卡片只裁卡片本体和边框，不要把外部背景一起裁进去。
